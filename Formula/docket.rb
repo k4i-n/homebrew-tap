@@ -5,6 +5,12 @@ class Docket < Formula
   sha256 "bf5bcb08b2662478f12c53e79b3bfe1e5047398fe1d8cbbc22a5c6e47f754f9a"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/k4i-n/homebrew-tap/releases/download/docket-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "fddcf5cfb4f8f6bdbc75d67bd4bf7a8381098fd828e5d5427dfc3cba07b37b86"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "0ecd07c6d68b73bbe2c477e49967d56aace46fa547dbf27d0a1168d0d532d123"
+  end
+
   depends_on "node"
 
   def install
