@@ -1,8 +1,8 @@
 class FreeeClock < Formula
   desc "Menu bar app that clocks you in and out on freee HR"
   homepage "https://github.com/k4i-n/freee-clock"
-  url "https://github.com/k4i-n/freee-clock/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "26e67b52f7c460c1002ae71c70d463b8d354916c56b2decbbed1b70d3d532e8c"
+  url "https://github.com/k4i-n/freee-clock/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "1926867fe10a0f1aa2005fcaee2b6007517b3f136bc4c254f50b1a91665d2cd6"
   license "MIT"
 
   bottle do
