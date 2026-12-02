@@ -6,8 +6,8 @@ class FreeeClock < Formula
   license "MIT"
 
   bottle do
-    root_url "https://github.com/k4i-n/homebrew-tap/releases/download/freee-clock-0.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "526fe172754c5e68002414c2b6cb07bea54ffd96365c81f02cf47c7a4ae3cc4d"
+    root_url "https://github.com/k4i-n/homebrew-tap/releases/download/freee-clock-0.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "bc4895385b3aa87d7e90d42dead703b1550f6f24c76d5c9eb0d902710f374584"
   end
 
   depends_on macos: :monterey
