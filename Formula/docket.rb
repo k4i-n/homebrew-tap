@@ -1,8 +1,8 @@
 class Docket < Formula
   desc "Local work record for an engineer's tickets, read and written by coding agents"
   homepage "https://github.com/k4i-n/docket"
-  url "https://github.com/k4i-n/docket/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "bf5bcb08b2662478f12c53e79b3bfe1e5047398fe1d8cbbc22a5c6e47f754f9a"
+  url "https://github.com/k4i-n/docket/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "e5acbedfd96fc16ace9bea846341bff7b8e9c96c81a8e7105418e1317fd59d55"
   license "Apache-2.0"
 
   bottle do
