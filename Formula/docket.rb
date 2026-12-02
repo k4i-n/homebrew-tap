@@ -51,7 +51,7 @@ class Docket < Formula
         sleep 0.5
       end
       system bin/"docket", "ticket-new", "BREW-1", "brew test"
-      assert_match "BREW-1", shell_output("#{bin}/docket board")
+      assert_match "BREW-1", shell_output("#{bin}/docket plate --all")
     ensure
       Process.kill("TERM", server)
       Process.wait(server)
