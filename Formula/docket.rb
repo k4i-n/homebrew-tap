@@ -6,9 +6,9 @@ class Docket < Formula
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/k4i-n/homebrew-tap/releases/download/docket-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "8971bc6946518680d9c4db146c0d27dd39f90ad60105770d93ec400195519dd6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "fa20a4da1b15c3731c7d2362927c31af38924986642ab3598852489d210dce40"
+    root_url "https://github.com/k4i-n/homebrew-tap/releases/download/docket-0.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "9b2b3304df90240c80a28e17b38720c578e83a126ae649368dc9fe7f9ae91c73"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "ff91ae3abe572d2421d017520533e507e294cea5520ddbe5ef94704b37492566"
   end
 
   depends_on "node"
