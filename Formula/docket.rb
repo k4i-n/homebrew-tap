@@ -1,8 +1,8 @@
 class Docket < Formula
   desc "Local work record for an engineer's tickets, read and written by coding agents"
   homepage "https://github.com/k4i-n/docket"
-  url "https://github.com/k4i-n/docket/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "64fd3cc4470d5eba7f3d99668d043e764bcb2b4fc2ba08bd2d3f6a3ee150ecbc"
+  url "https://github.com/k4i-n/docket/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "133ae53e54acb1ce9f2f8d211dfd1e3c84968d64d080c788175bc9f00822aff6"
   license "Apache-2.0"
 
   bottle do
@@ -24,7 +24,7 @@ class Docket < Formula
 
   def caveats
     <<~EOS
-      Start docket serve with brew services, not `docket service install`:
+      Start docket with brew services, not `docket service add`:
         brew services start docket
       The database is ~/.docket/docket.db. Script source examples are in:
         #{opt_pkgshare}/examples
@@ -32,7 +32,7 @@ class Docket < Formula
   end
 
   service do
-    run [opt_bin/"docket", "serve"]
+    run [opt_bin/"docket", "service", "run"]
     keep_alive true
     environment_variables PATH: std_service_path_env
     log_path var/"log/docket.log"
@@ -43,15 +43,15 @@ class Docket < Formula
     ENV["DOCKET_DB"] = testpath/"docket.db"
     port = free_port
     ENV["DOCKET_URL"] = "http://127.0.0.1:#{port}"
-    server = spawn bin/"docket", "serve", "--port", port.to_s
+    server = spawn bin/"docket", "service", "run", "--port", port.to_s
     begin
       30.times do
         break if quiet_system "curl", "-sf", "-o", File::NULL, "#{ENV["DOCKET_URL"]}/"
 
         sleep 0.5
       end
-      system bin/"docket", "ticket-new", "BREW-1", "brew test"
-      assert_match "BREW-1", shell_output("#{bin}/docket plate --all")
+      system bin/"docket", "ticket", "add", "id", "BREW-1", "title", "brew test"
+      assert_match "BREW-1", shell_output("#{bin}/docket item list --all")
     ensure
       Process.kill("TERM", server)
       Process.wait(server)
